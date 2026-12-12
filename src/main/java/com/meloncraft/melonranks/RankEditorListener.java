@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.entity.Player;
@@ -68,6 +69,10 @@ public class RankEditorListener implements Listener {
                 player.closeInventory();
                 player.sendMessage("§aPara cambiar el rango padre usa:");
                 player.sendMessage("§e/mr parent " + rankId + " <rango>");
+                break;
+
+            case 20:
+                plugin.getRankPermissionMenu().open(player, rank);
                 break;
 
             case 22:
