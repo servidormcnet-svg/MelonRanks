@@ -17,10 +17,14 @@ public final class MelonRanks extends JavaPlugin {
             getDataFolder().mkdirs();
         }
 
-        saveResource("ranks.yml", false);
+        if (getResource("ranks.yml") != null) {
+            saveResource("ranks.yml", false);
+        }
 
         rankManager = new RankManager(this);
         playerData = new PlayerData(this);
+
+        getCommand("mr").setExecutor(new RankCommand(this));
 
         getLogger().info("--------------------------------");
         getLogger().info("       MelonRanks ACTIVADO");
@@ -30,6 +34,7 @@ public final class MelonRanks extends JavaPlugin {
 
     @Override
     public void onDisable() {
+
         if (rankManager != null) {
             rankManager.save();
         }
@@ -49,3 +54,4 @@ public final class MelonRanks extends JavaPlugin {
         return playerData;
     }
 }
+
