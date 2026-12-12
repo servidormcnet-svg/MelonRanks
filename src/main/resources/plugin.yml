@@ -1,0 +1,21 @@
+
+name: MelonRanks
+version: 1.0.0
+main: com.meloncraft.melonranks.MelonRanks
+api-version: '26.3'
+author: MelonCraft
+
+commands:
+  mr:
+    description: Sistema de administración de rangos
+    usage: /mr
+
+permissions:
+  melonranks.admin:
+    description: Administrar MelonRanks
+    default: op
+
+  melonranks.use:
+    description: Usar funciones de MelonRanks
+    default: true
+    
