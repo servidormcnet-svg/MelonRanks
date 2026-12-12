@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.Bukkit;
@@ -27,18 +28,22 @@ public class RankExpirationTask implements Runnable {
 
             if (expiration > 0 && now >= expiration) {
 
-                String defaultRank = plugin.getConfig()
-                        .getString("settings.default-rank", "jugador");
-
-                plugin.getPlayerData().setRank(
-                        uuid, defaultRank, 0
-                );
+                String previousRank = plugin.getPlayerData()
+                        .restorePreviousRank(uuid);
 
                 plugin.getPlayerPermissionListener()
                         .applyPermissions(player);
 
+                Rank rank = plugin.getRankManager()
+                        .getRank(previousRank);
+
+                String display = rank != null
+                        ? rank.getDisplay()
+                        : previousRank;
+
                 player.sendMessage(
-                        "§cTu rango temporal ha expirado."
+                        "§aTu rango temporal terminó. Tu rango anterior es: "
+                                + display
                 );
             }
         }
