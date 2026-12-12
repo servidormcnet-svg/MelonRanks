@@ -4,6 +4,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.permissions.PermissionAttachment;
 
 import java.util.HashMap;
@@ -26,6 +27,11 @@ public class PlayerPermissionListener implements Listener {
         applyPermissions(event.getPlayer());
     }
 
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        removePermissions(event.getPlayer());
+    }
+
     public void applyPermissions(Player player) {
 
         removePermissions(player);
@@ -33,23 +39,22 @@ public class PlayerPermissionListener implements Listener {
         String rankId = plugin.getPlayerData()
                 .getRank(player.getUniqueId());
 
+        PermissionAttachment attachment =
+                player.addAttachment(plugin);
+
         for (String permission : plugin.getPermissionManager()
                 .getPermissions(rankId)) {
 
-            if (permission.equals("*")) {
-                continue;
+            if (!permission.equals("*")) {
+                attachment.setPermission(permission, true);
             }
-
-            PermissionAttachment attachment =
-                    player.addAttachment(plugin);
-
-            attachment.setPermission(permission, true);
-
-            attachments.put(player.getUniqueId(), attachment);
         }
+
+        attachments.put(player.getUniqueId(), attachment);
     }
 
     public void removePermissions(Player player) {
+
         PermissionAttachment attachment =
                 attachments.remove(player.getUniqueId());
 
