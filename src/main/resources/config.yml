@@ -1,0 +1,25 @@
+
+settings:
+  default-rank: "jugador"
+  save-interval: 300
+
+chat:
+  enabled: true
+  format: "%melonranks_prefix% &f%player_name% &8» &7%message%"
+
+ranks:
+  use-hex-colors: true
+  use-gradients: true
+  temporary-ranks: true
+  inheritance: true
+
+gui:
+  title: "&#35C978MelonRanks"
+  rows: 6
+
+messages:
+  prefix: "&#35C978MelonRanks &8» "
+  no-permission: "&cNo tienes permiso."
+  rank-created: "&aRango creado correctamente."
+  rank-deleted: "&cRango eliminado."
+  
