@@ -10,6 +10,7 @@ public final class MelonRanks extends JavaPlugin {
     private PermissionManager permissionManager;
     private PlayerPermissionListener playerPermissionListener;
     private RankMenu rankMenu;
+    private RankEditorMenu rankEditorMenu;
 
     @Override
     public void onEnable() {
@@ -28,8 +29,11 @@ public final class MelonRanks extends JavaPlugin {
         playerData = new PlayerData(this);
         rankPlaceholders = new RankPlaceholders(this);
         permissionManager = new PermissionManager(this);
+
         playerPermissionListener = new PlayerPermissionListener(this);
+
         rankMenu = new RankMenu(this);
+        rankEditorMenu = new RankEditorMenu(this);
 
         getServer().getPluginManager().registerEvents(
                 playerPermissionListener, this
@@ -93,5 +97,9 @@ public final class MelonRanks extends JavaPlugin {
 
     public RankMenu getRankMenu() {
         return rankMenu;
+    }
+
+    public RankEditorMenu getRankEditorMenu() {
+        return rankEditorMenu;
     }
 }
