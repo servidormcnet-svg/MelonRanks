@@ -43,6 +43,10 @@ public final class MelonRanks extends JavaPlugin {
                 new RankMenuListener(this), this
         );
 
+        getServer().getPluginManager().registerEvents(
+                new RankEditorListener(this), this
+        );
+
         if (getCommand("mr") != null) {
             getCommand("mr").setExecutor(new RankCommand(this));
         }
