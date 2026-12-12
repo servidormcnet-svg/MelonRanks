@@ -1,0 +1,42 @@
+
+ranks:
+
+  jugador:
+    display: "&7Jugador"
+    prefix: "&8[&#AAAAAAJugador&8]"
+    suffix: ""
+    color: "&#AAAAAA"
+    priority: 0
+    parent: ""
+    permissions: []
+
+  vip:
+    display: "&#35C978VIP"
+    prefix: "&8[&#35C978VIP&8]"
+    suffix: ""
+    color: "&#35C978"
+    priority: 10
+    parent: "jugador"
+    permissions:
+      - meloncraft.vip
+
+  premium:
+    display: "&#FFD700PREMIUM"
+    prefix: "&8[&#FFD700PREMIUM&8]"
+    suffix: ""
+    color: "&#FFD700"
+    priority: 20
+    parent: "vip"
+    permissions:
+      - meloncraft.premium
+
+  owner:
+    display: "&#FF3333OWNER"
+    prefix: "&8[&#FF3333&lOWNER&8]"
+    suffix: ""
+    color: "&#FF3333"
+    priority: 100
+    parent: "premium"
+    permissions:
+      - "*"
+      
