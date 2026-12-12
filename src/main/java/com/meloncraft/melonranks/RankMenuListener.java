@@ -17,8 +17,9 @@ public class RankMenuListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
 
-        if (!event.getView().getTitle()
-                .equals("§2§lMelonRanks §8» §0Rangos")) {
+        String title = event.getView().getTitle();
+
+        if (!title.equals("§2§lMelonRanks §8» §0Rangos")) {
             return;
         }
 
@@ -30,26 +31,24 @@ public class RankMenuListener implements Listener {
 
         int slot = event.getRawSlot();
 
+        if (slot < 0 || slot >= event.getView().getTopInventory().getSize()) {
+            return;
+        }
+
         if (slot == 49) {
             player.closeInventory();
-            player.sendMessage("§aPara crear un rango usa:");
-            player.sendMessage("§e/mr create <id> <nombre>");
+            player.sendMessage("§aUsa /mr create <id> <nombre>");
             return;
         }
 
-        if (slot < 0 || slot >= 54) {
-            return;
-        }
-
-        Rank selected = null;
         int currentSlot = 10;
 
-        for (Rank rank : plugin.getRankManager()
-                .getRanks().values()) {
+        for (Rank rank : plugin.getRankManager().getRanks().values()) {
 
             if (currentSlot == slot) {
-                selected = rank;
-                break;
+                player.closeInventory();
+                plugin.getRankEditorMenu().open(player, rank);
+                return;
             }
 
             currentSlot++;
@@ -62,16 +61,6 @@ public class RankMenuListener implements Listener {
             if (currentSlot >= 44) {
                 break;
             }
-        }
-
-        if (selected != null) {
-            player.closeInventory();
-
-            player.sendMessage("§a§lMelonRanks");
-            player.sendMessage("§7Rango seleccionado: §f"
-                    + selected.getDisplay());
-            player.sendMessage("§e/mr info " + selected.getId());
-            player.sendMessage("§e/mr delete " + selected.getId());
         }
     }
 
