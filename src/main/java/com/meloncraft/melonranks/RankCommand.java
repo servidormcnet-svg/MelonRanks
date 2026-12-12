@@ -31,14 +31,20 @@ public class RankCommand implements CommandExecutor {
         }
 
         if (args.length == 0) {
-            sender.sendMessage("§a§lMelonRanks §8» §fComandos:");
-            sender.sendMessage("§a/mr create <id> <nombre>");
-            sender.sendMessage("§a/mr delete <id>");
-            sender.sendMessage("§a/mr list");
-            sender.sendMessage("§a/mr info <id>");
-            sender.sendMessage("§a/mr set <jugador> <rango>");
-            sender.sendMessage("§a/mr temp <jugador> <rango> <tiempo>");
-            return true;
+
+    if (sender instanceof Player player) {
+        plugin.getRankMenu().open(player);
+    } else {
+        sender.sendMessage("§a§lMelonRanks §8» §fComandos:");
+        sender.sendMessage("§a/mr create <id> <nombre>");
+        sender.sendMessage("§a/mr delete <id>");
+        sender.sendMessage("§a/mr list");
+        sender.sendMessage("§a/mr info <id>");
+        sender.sendMessage("§a/mr set <jugador> <rango>");
+        sender.sendMessage("§a/mr temp <jugador> <rango> <tiempo>");
+    }
+
+    return true;
         }
 
         switch (args[0].toLowerCase()) {
