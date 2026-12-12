@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.Bukkit;
@@ -66,6 +67,7 @@ public class RankCommand implements CommandExecutor {
 
             case "list": {
                 sender.sendMessage("§a§lRangos:");
+
                 for (Rank rank : plugin.getRankManager()
                         .getRanks().values()) {
                     sender.sendMessage("§7- §f" + rank.getId()
@@ -81,6 +83,7 @@ public class RankCommand implements CommandExecutor {
                 }
 
                 Rank rank = plugin.getRankManager().getRank(args[1]);
+
                 if (rank == null) {
                     sender.sendMessage("§cRango inexistente.");
                     return true;
@@ -134,6 +137,7 @@ public class RankCommand implements CommandExecutor {
 
                 sender.sendMessage("§aRango actualizado para "
                         + target.getName() + ".");
+
                 target.sendMessage("§aTu rango ahora es: "
                         + rank.getDisplay());
                 break;
@@ -163,9 +167,11 @@ public class RankCommand implements CommandExecutor {
                     case "prefix":
                         rank.setPrefix(value);
                         break;
+
                     case "suffix":
                         rank.setSuffix(value);
                         break;
+
                     case "color":
                         if (!value.matches("#[A-Fa-f0-9]{6}")) {
                             sender.sendMessage("§cUsa un HEX válido, ejemplo #35C978.");
@@ -173,12 +179,14 @@ public class RankCommand implements CommandExecutor {
                         }
                         rank.setColor(value);
                         break;
+
                     case "parent":
                         if (!value.equalsIgnoreCase("none")
                                 && plugin.getRankManager().getRank(value) == null) {
                             sender.sendMessage("§cEl rango padre no existe.");
                             return true;
                         }
+
                         rank.setParent(value.equalsIgnoreCase("none") ? "" : value);
                         break;
                 }
@@ -215,6 +223,47 @@ public class RankCommand implements CommandExecutor {
                 break;
             }
 
+            case "permission": {
+
+                if (args.length < 4) {
+                    sender.sendMessage("§cUsa:");
+                    sender.sendMessage("§e/mr permission add <rango> <permiso>");
+                    sender.sendMessage("§e/mr permission remove <rango> <permiso>");
+                    return true;
+                }
+
+                Rank rank = plugin.getRankManager().getRank(args[2]);
+
+                if (rank == null) {
+                    sender.sendMessage("§cEse rango no existe.");
+                    return true;
+                }
+
+                String permission = args[3].toLowerCase();
+
+                if (args[1].equalsIgnoreCase("add")) {
+
+                    rank.getPermissions().add(permission);
+                    plugin.getRankManager().save();
+
+                    sender.sendMessage("§aPermiso agregado: §f" + permission);
+
+                } else if (args[1].equalsIgnoreCase("remove")) {
+
+                    if (rank.getPermissions().remove(permission)) {
+                        plugin.getRankManager().save();
+                        sender.sendMessage("§cPermiso eliminado: §f" + permission);
+                    } else {
+                        sender.sendMessage("§cEse rango no tiene ese permiso directo.");
+                    }
+
+                } else {
+                    sender.sendMessage("§cUsa add o remove.");
+                }
+
+                break;
+            }
+
             default:
                 sender.sendMessage("§cComando desconocido. Usa /mr.");
                 break;
@@ -226,20 +275,28 @@ public class RankCommand implements CommandExecutor {
     private long parseDuration(String input) {
         try {
             String value = input.toLowerCase();
+
             long amount = Long.parseLong(
                     value.substring(0, value.length() - 1));
 
             if (amount <= 0) return -1;
 
             switch (value.charAt(value.length() - 1)) {
-                case 'm': return TimeUnit.MINUTES.toMillis(amount);
-                case 'h': return TimeUnit.HOURS.toMillis(amount);
-                case 'd': return TimeUnit.DAYS.toMillis(amount);
-                case 'w': return TimeUnit.DAYS.toMillis(amount * 7);
-                default: return -1;
+                case 'm':
+                    return TimeUnit.MINUTES.toMillis(amount);
+                case 'h':
+                    return TimeUnit.HOURS.toMillis(amount);
+                case 'd':
+                    return TimeUnit.DAYS.toMillis(amount);
+                case 'w':
+                    return TimeUnit.DAYS.toMillis(amount * 7);
+                default:
+                    return -1;
             }
+
         } catch (Exception e) {
             return -1;
         }
     }
-}
+                        }
+                
