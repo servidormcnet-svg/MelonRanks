@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.plugin.java.JavaPlugin;
@@ -11,6 +12,7 @@ public final class MelonRanks extends JavaPlugin {
     private PlayerPermissionListener playerPermissionListener;
     private RankMenu rankMenu;
     private RankEditorMenu rankEditorMenu;
+    private RankPermissionMenu rankPermissionMenu;
     private RankChatListener rankChatListener;
 
     @Override
@@ -35,11 +37,7 @@ public final class MelonRanks extends JavaPlugin {
 
         rankMenu = new RankMenu(this);
         rankEditorMenu = new RankEditorMenu(this);
-        rankChatListener = new RankChatListener(this);
-
-        getServer().getPluginManager().registerEvents(
-                rankChatListener, this
-        );
+        rankPermissionMenu = new RankPermissionMenu(this);
 
         getServer().getPluginManager().registerEvents(
                 playerPermissionListener, this
@@ -53,9 +51,9 @@ public final class MelonRanks extends JavaPlugin {
                 new RankEditorListener(this), this
         );
 
-        if (getCommand("mr") != null) {
-            getCommand("mr").setExecutor(new RankCommand(this));
-        }
+        getServer().getPluginManager().registerEvents(
+                rankChatListener = new RankChatListener(this), this
+        );
 
         getServer().getScheduler().runTaskTimer(
                 this,
@@ -63,6 +61,10 @@ public final class MelonRanks extends JavaPlugin {
                 20L,
                 20L
         );
+
+        if (getCommand("mr") != null) {
+            getCommand("mr").setExecutor(new RankCommand(this));
+        }
 
         getLogger().info("MelonRanks ACTIVADO correctamente.");
     }
@@ -111,5 +113,9 @@ public final class MelonRanks extends JavaPlugin {
 
     public RankEditorMenu getRankEditorMenu() {
         return rankEditorMenu;
+    }
+
+    public RankPermissionMenu getRankPermissionMenu() {
+        return rankPermissionMenu;
     }
 }
