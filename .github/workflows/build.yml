@@ -1,0 +1,33 @@
+
+name: Build MelonRanks
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar MelonRanks
+        run: gradle build
+
+      - name: Guardar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MelonRanks-JAR
+          path: build/libs/*.jar
+          
