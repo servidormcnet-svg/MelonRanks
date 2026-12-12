@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.Bukkit;
@@ -51,6 +52,14 @@ public class RankEditorMenu {
                 "§aCambiar rango padre",
                 "§7Actual: §f" + rank.getParent(),
                 "§e/mr parent " + rank.getId() + " <rango>"
+        ));
+
+        inventory.setItem(20, createItem(
+                Material.ENCHANTED_BOOK,
+                "§b§lAdministrar permisos",
+                "§7Permisos directos: §f"
+                        + rank.getPermissions().size(),
+                "§eClic para abrir"
         ));
 
         inventory.setItem(22, createItem(
