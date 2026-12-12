@@ -5,15 +5,47 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MelonRanks extends JavaPlugin {
 
+    private RankManager rankManager;
+    private PlayerData playerData;
+
     @Override
     public void onEnable() {
-        getLogger().info("MelonRanks ha sido activado correctamente.");
 
         saveDefaultConfig();
+
+        if (!getDataFolder().exists()) {
+            getDataFolder().mkdirs();
+        }
+
+        saveResource("ranks.yml", false);
+
+        rankManager = new RankManager(this);
+        playerData = new PlayerData(this);
+
+        getLogger().info("--------------------------------");
+        getLogger().info("       MelonRanks ACTIVADO");
+        getLogger().info("       MelonCraft Network");
+        getLogger().info("--------------------------------");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("MelonRanks ha sido desactivado.");
+        if (rankManager != null) {
+            rankManager.save();
+        }
+
+        if (playerData != null) {
+            playerData.save();
+        }
+
+        getLogger().info("MelonRanks desactivado.");
+    }
+
+    public RankManager getRankManager() {
+        return rankManager;
+    }
+
+    public PlayerData getPlayerData() {
+        return playerData;
     }
 }
