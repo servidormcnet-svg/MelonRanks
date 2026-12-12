@@ -9,6 +9,7 @@ public final class MelonRanks extends JavaPlugin {
     private RankPlaceholders rankPlaceholders;
     private PermissionManager permissionManager;
     private PlayerPermissionListener playerPermissionListener;
+    private RankMenu rankMenu;
 
     @Override
     public void onEnable() {
@@ -27,18 +28,21 @@ public final class MelonRanks extends JavaPlugin {
         playerData = new PlayerData(this);
         rankPlaceholders = new RankPlaceholders(this);
         permissionManager = new PermissionManager(this);
-
         playerPermissionListener = new PlayerPermissionListener(this);
+        rankMenu = new RankMenu(this);
 
         getServer().getPluginManager().registerEvents(
                 playerPermissionListener, this
+        );
+
+        getServer().getPluginManager().registerEvents(
+                new RankMenuListener(this), this
         );
 
         if (getCommand("mr") != null) {
             getCommand("mr").setExecutor(new RankCommand(this));
         }
 
-        // Revisar rangos temporales cada segundo.
         getServer().getScheduler().runTaskTimer(
                 this,
                 new RankExpirationTask(this),
@@ -46,10 +50,7 @@ public final class MelonRanks extends JavaPlugin {
                 20L
         );
 
-        getLogger().info("--------------------------------");
-        getLogger().info("       MelonRanks ACTIVADO");
-        getLogger().info("       MelonCraft Network");
-        getLogger().info("--------------------------------");
+        getLogger().info("MelonRanks ACTIVADO correctamente.");
     }
 
     @Override
@@ -88,5 +89,9 @@ public final class MelonRanks extends JavaPlugin {
 
     public PlayerPermissionListener getPlayerPermissionListener() {
         return playerPermissionListener;
+    }
+
+    public RankMenu getRankMenu() {
+        return rankMenu;
     }
 }
