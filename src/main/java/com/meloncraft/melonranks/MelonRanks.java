@@ -38,6 +38,14 @@ public final class MelonRanks extends JavaPlugin {
             getCommand("mr").setExecutor(new RankCommand(this));
         }
 
+        // Revisar rangos temporales cada segundo.
+        getServer().getScheduler().runTaskTimer(
+                this,
+                new RankExpirationTask(this),
+                20L,
+                20L
+        );
+
         getLogger().info("--------------------------------");
         getLogger().info("       MelonRanks ACTIVADO");
         getLogger().info("       MelonCraft Network");
