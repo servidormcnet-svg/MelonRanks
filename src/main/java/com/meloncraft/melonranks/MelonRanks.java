@@ -66,7 +66,17 @@ public final class MelonRanks extends JavaPlugin {
         );
 
         if (getCommand("mr") != null) {
-            getCommand("mr").setExecutor(new RankCommand(this));
+
+            getCommand("mr").setExecutor(
+                    new RankCommand(this)
+            );
+
+            getCommand("mr").setTabCompleter(
+                    new RankTabCompleter(this)
+            );
+
+        } else {
+            getLogger().severe("El comando /mr no está registrado en plugin.yml");
         }
 
         getLogger().info("MelonRanks ACTIVADO correctamente.");
