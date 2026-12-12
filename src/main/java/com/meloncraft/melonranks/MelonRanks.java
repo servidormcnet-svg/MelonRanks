@@ -52,7 +52,13 @@ public final class MelonRanks extends JavaPlugin {
         );
 
         getServer().getPluginManager().registerEvents(
-                rankChatListener = new RankChatListener(this), this
+                new RankPermissionListener(this), this
+        );
+
+        rankChatListener = new RankChatListener(this);
+
+        getServer().getPluginManager().registerEvents(
+                rankChatListener, this
         );
 
         getServer().getScheduler().runTaskTimer(
