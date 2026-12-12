@@ -11,6 +11,7 @@ public final class MelonRanks extends JavaPlugin {
     private PlayerPermissionListener playerPermissionListener;
     private RankMenu rankMenu;
     private RankEditorMenu rankEditorMenu;
+    private RankChatListener rankChatListener;
 
     @Override
     public void onEnable() {
