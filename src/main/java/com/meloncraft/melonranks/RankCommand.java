@@ -245,6 +245,7 @@ public class RankCommand implements CommandExecutor {
 
                     rank.getPermissions().add(permission);
                     plugin.getRankManager().save();
+                    plugin.getPlayerPermissionListener().refreshAll();
 
                     sender.sendMessage("§aPermiso agregado: §f" + permission);
 
@@ -252,6 +253,8 @@ public class RankCommand implements CommandExecutor {
 
                     if (rank.getPermissions().remove(permission)) {
                         plugin.getRankManager().save();
+                        plugin.getPlayerPermissionListener().refreshAll();
+
                         sender.sendMessage("§cPermiso eliminado: §f" + permission);
                     } else {
                         sender.sendMessage("§cEse rango no tiene ese permiso directo.");
@@ -298,5 +301,4 @@ public class RankCommand implements CommandExecutor {
             return -1;
         }
     }
-                        }
-                
+}
