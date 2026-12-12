@@ -1,4 +1,3 @@
-
 package com.meloncraft.melonranks;
 
 import org.bukkit.plugin.java.JavaPlugin;
@@ -7,6 +6,7 @@ public final class MelonRanks extends JavaPlugin {
 
     private RankManager rankManager;
     private PlayerData playerData;
+    private RankPlaceholders rankPlaceholders;
 
     @Override
     public void onEnable() {
@@ -23,8 +23,11 @@ public final class MelonRanks extends JavaPlugin {
 
         rankManager = new RankManager(this);
         playerData = new PlayerData(this);
+        rankPlaceholders = new RankPlaceholders(this);
 
-        getCommand("mr").setExecutor(new RankCommand(this));
+        if (getCommand("mr") != null) {
+            getCommand("mr").setExecutor(new RankCommand(this));
+        }
 
         getLogger().info("--------------------------------");
         getLogger().info("       MelonRanks ACTIVADO");
@@ -53,5 +56,8 @@ public final class MelonRanks extends JavaPlugin {
     public PlayerData getPlayerData() {
         return playerData;
     }
-}
 
+    public RankPlaceholders getRankPlaceholders() {
+        return rankPlaceholders;
+    }
+}
