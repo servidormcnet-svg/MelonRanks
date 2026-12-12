@@ -3,7 +3,6 @@ package com.meloncraft.melonranks;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import net.kyori.adventure.text.format.TextColor;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -11,7 +10,10 @@ import java.util.regex.Pattern;
 public class ColorManager {
 
     private static final Pattern HEX =
-            Pattern.compile("#([A-Fa-f0-9]{6})");
+            Pattern.compile("&#([A-Fa-f0-9]{6})");
+
+    private static final LegacyComponentSerializer SERIALIZER =
+            LegacyComponentSerializer.legacySection();
 
     public static Component color(String text) {
 
@@ -19,12 +21,28 @@ public class ColorManager {
             return Component.empty();
         }
 
-        return LegacyComponentSerializer
-                .legacyAmpersand()
-                .deserialize(text.replaceAll(
-                        "&#([A-Fa-f0-9]{6})",
-                        "§x§$1"
-                ));
+        Matcher matcher = HEX.matcher(text);
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String hex = matcher.group(1);
+            StringBuilder code = new StringBuilder("§x");
+
+            for (char c : hex.toCharArray()) {
+                code.append('§').append(c);
+            }
+
+            matcher.appendReplacement(
+                    result,
+                    Matcher.quoteReplacement(code.toString())
+            );
+        }
+
+        matcher.appendTail(result);
+
+        return SERIALIZER.deserialize(
+                result.toString().replace('&', '§')
+        );
     }
 
     public static String gradient(
@@ -37,39 +55,46 @@ public class ColorManager {
             return "";
         }
 
-        TextColor start = TextColor.fromHexString(startHex);
-        TextColor end = TextColor.fromHexString(endHex);
+        int start = Integer.parseInt(
+                startHex.replace("#", ""), 16
+        );
 
-        if (start == null || end == null) {
-            return text;
-        }
+        int end = Integer.parseInt(
+                endHex.replace("#", ""), 16
+        );
 
         StringBuilder result = new StringBuilder();
 
-        int length = text.length();
+        for (int i = 0; i < text.length(); i++) {
 
-        for (int i = 0; i < length; i++) {
-
-            double ratio = length <= 1
+            double ratio = text.length() == 1
                     ? 0
-                    : (double) i / (length - 1);
+                    : (double) i / (text.length() - 1);
 
-            int red = (int) (start.red()
-                    + (end.red() - start.red()) * ratio);
-
-            int green = (int) (start.green()
-                    + (end.green() - start.green()) * ratio);
-
-            int blue = (int) (start.blue()
-                    + (end.blue() - start.blue()) * ratio);
-
-            String hex = String.format(
-                    "#%02X%02X%02X",
-                    red, green, blue
+            int r = (int) (
+                    ((start >> 16) & 255) +
+                    (((end >> 16) & 255) -
+                    ((start >> 16) & 255)) * ratio
             );
 
-            result.append("&#").append(hex)
-                    .append(text.charAt(i));
+            int g = (int) (
+                    ((start >> 8) & 255) +
+                    (((end >> 8) & 255) -
+                    ((start >> 8) & 255)) * ratio
+            );
+
+            int b = (int) (
+                    (start & 255) +
+                    ((end & 255) -
+                    (start & 255)) * ratio
+            );
+
+            result.append(String.format(
+                    "&#%02X%02X%02X",
+                    r, g, b
+            ));
+
+            result.append(text.charAt(i));
         }
 
         return result.toString();
