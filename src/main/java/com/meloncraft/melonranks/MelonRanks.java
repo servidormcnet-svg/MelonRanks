@@ -35,6 +35,11 @@ public final class MelonRanks extends JavaPlugin {
 
         rankMenu = new RankMenu(this);
         rankEditorMenu = new RankEditorMenu(this);
+        rankChatListener = new RankChatListener(this);
+
+        getServer().getPluginManager().registerEvents(
+                rankChatListener, this
+        );
 
         getServer().getPluginManager().registerEvents(
                 playerPermissionListener, this
