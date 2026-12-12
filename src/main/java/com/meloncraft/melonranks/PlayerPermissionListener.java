@@ -1,3 +1,4 @@
+
 package com.meloncraft.melonranks;
 
 import org.bukkit.entity.Player;
@@ -51,6 +52,12 @@ public class PlayerPermissionListener implements Listener {
         }
 
         attachments.put(player.getUniqueId(), attachment);
+    }
+
+    public void refreshAll() {
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            applyPermissions(player);
+        }
     }
 
     public void removePermissions(Player player) {
